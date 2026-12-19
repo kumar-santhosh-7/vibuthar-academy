@@ -51,3 +51,6 @@ terraform.tfvars
 # ### Uploaded gallery images ###
 # /images/
 # !/images/.gitkeep
+
+backups/*.sql
+backups/

@@ -13,8 +13,8 @@ resource "aws_security_group" "alb" {
 
   dynamic "ingress" {
     for_each = local.enable_https ? [1] : []
+    # No description: the existing rule was added in the console without one.
     content {
-      description = "HTTPS"
       from_port   = 443
       to_port     = 443
       protocol    = "tcp"

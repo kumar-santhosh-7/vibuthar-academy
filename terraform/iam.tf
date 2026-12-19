@@ -128,6 +128,14 @@ resource "aws_iam_role_policy_attachment" "ecs_instance" {
   policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonEC2ContainerServiceforEC2Role"
 }
 
+# Lets the SSM agent on the ECS hosts register with Systems Manager (Session
+# Manager, Run Command). Without it the agent falls back to Default Host
+# Management, which is not enabled, and logs AccessDeniedException.
+resource "aws_iam_role_policy_attachment" "ecs_instance_ssm" {
+  role       = aws_iam_role.ecs_instance.name
+  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+}
+
 resource "aws_iam_instance_profile" "ecs_instance" {
   name = "${local.name}-ecs-instance"
   role = aws_iam_role.ecs_instance.name

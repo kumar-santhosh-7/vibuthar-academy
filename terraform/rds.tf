@@ -15,9 +15,11 @@ resource "aws_db_subnet_group" "app" {
 resource "aws_db_instance" "app" {
   count = var.create_rds ? 1 : 0
 
-  identifier     = local.name
-  engine         = "mysql"
-  engine_version = "8.0"
+  identifier = local.name
+  engine     = "mysql"
+  # Upgraded 8.0 -> 8.4 outside Terraform (8.4.8 on default.mysql8.4).
+  # Minor versions are left to auto_minor_version_upgrade, see lifecycle below.
+  engine_version = "8.4"
   instance_class = var.db_instance_class
 
   allocated_storage = 20
@@ -39,5 +41,12 @@ resource "aws_db_instance" "app" {
 
   tags = {
     Name = local.name
+  }
+
+  # Without this, "8.4" against the running 8.4.x shows a change on every plan
+  # and applying it asks RDS for the default 8.4 minor version. For a major
+  # upgrade, change engine_version and remove this for that one apply.
+  lifecycle {
+    ignore_changes = [engine_version]
   }
 }

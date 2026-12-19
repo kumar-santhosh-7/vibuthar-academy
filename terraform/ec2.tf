@@ -34,6 +34,13 @@ resource "aws_launch_template" "ecs" {
       Name = "${local.name}-ecs"
     }
   }
+
+  # The "recommended" ECS AMI parameter moves whenever AWS publishes a new
+  # image, which would otherwise show up as a change on every plan. To roll the
+  # AMI on purpose, remove image_id from this list, apply, then add it back.
+  lifecycle {
+    ignore_changes = [image_id]
+  }
 }
 
 resource "aws_autoscaling_group" "ecs" {

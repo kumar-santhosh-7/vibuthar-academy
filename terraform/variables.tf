@@ -114,9 +114,21 @@ variable "existing_db_password" {
 }
 
 variable "acm_certificate_arn" {
-  description = "Optional ACM certificate ARN in ap-south-1. Empty = HTTP only on port 80."
+  description = "ACM certificate ARN in ap-south-1. Empty = HTTP only on port 80. Null = this workspace's value in locals.accounts."
   type        = string
-  default     = ""
+  default     = null
+}
+
+variable "api_domain_name" {
+  description = "Host the HTTPS listener forwards to the app; other hosts get a 503. Empty = forward every host. Null = this workspace's value in locals.accounts."
+  type        = string
+  default     = null
+}
+
+variable "redirect_http_to_https" {
+  description = "When HTTPS is enabled, redirect port 80 to 443 instead of forwarding it to the app."
+  type        = bool
+  default     = false
 }
 
 variable "app_jwt_secret" {
